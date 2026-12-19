@@ -25,6 +25,14 @@ npm start
 
 `npm run dev` membangun frontend saat dimulai dan memantau backend. Setelah mengubah `src/client/app.ts`, jalankan `npm run build:client` dan refresh browser. HTML dan CSS berada di `public/`.
 
+## Deploy ke Vercel
+
+Pilih preset **Express**, Root Directory `./`, Build Command `npm run build`, dan biarkan Output Directory default. Entry point Vercel adalah `src/app.ts`; server lokal tetap memakai `src/server.ts`.
+
+Tambahkan environment variable `DATABASE_URL` dengan URL PostgreSQL online yang dapat diakses Vercel (bukan `localhost`). Buat tabel di database tersebut dengan menjalankan `sql/schema.sql` melalui SQL editor penyedia database sebelum memakai API. Inisialisasi tabel otomatis saat startup hanya dijalankan oleh server lokal.
+
+`typeRoots` di `tsconfig.json` memastikan tipe Node.js tetap ditemukan ketika builder Vercel memakai konfigurasi TypeScript sementara di luar folder proyek.
+
 ## API
 
 | Method | Endpoint | Fungsi |

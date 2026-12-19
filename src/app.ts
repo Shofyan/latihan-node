@@ -72,3 +72,5 @@ const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   res.status(500).json({ message: 'Terjadi kesalahan server. Periksa koneksi database.' });
 };
 app.use(errorHandler);
+
+export default app;
