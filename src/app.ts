@@ -5,6 +5,25 @@ import { pool } from "./db.js";
 
 export const app = express();
 app.disable("x-powered-by");
+// Flutter web runs on a separate local origin. Production origins are opt-in.
+const allowedOrigins = new Set(
+  (process.env.CORS_ORIGINS ?? "").split(",").map((origin) => origin.trim()).filter(Boolean),
+);
+app.use("/api", (req, res, next) => {
+  const origin = req.get("Origin");
+  const localOrigin = origin && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  res.vary("Origin");
+  if (origin && (localOrigin || allowedOrigins.has(origin))) {
+    res.set("Access-Control-Allow-Origin", origin);
+    res.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    res.set("Access-Control-Allow-Headers", "Content-Type");
+    if (req.method === "OPTIONS") {
+      res.sendStatus(204);
+      return;
+    }
+  }
+  next();
+});
 app.use(express.json({ limit: "16kb" }));
 app.get("/api/health", async (_req, res) => {
   await pool.query("SELECT 1");
