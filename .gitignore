@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+public/app.js
+public/app.js.map
+test-results/
+playwright-report/

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Users — Manajemen User</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo">u.</span> users<span class="brand-sub"
+          >/ workspace</span
+        >
+      </div>
+      <span class="local">● Lokal</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <span class="eyebrow">DASHBOARD</span>
+          <h1>Manajemen user<span>.</span></h1>
+          <p>Satu tempat untuk mengelola data pengguna Anda.</p>
+        </div>
+        <span id="connection" class="badge">Menghubungkan…</span>
+      </div>
+      <section class="stats" aria-label="Ringkasan">
+        <article>
+          <span>Total user</span><strong id="total">—</strong
+          ><small>Pengguna terdaftar</small>
+        </article>
+        <article>
+          <span>Total saldo</span><strong id="balance">—</strong
+          ><small>Akumulasi saldo pengguna</small>
+        </article>
+        <article>
+          <span>Rata-rata umur</span><strong id="average">—</strong
+          ><small>Dari pengguna dengan data umur</small>
+        </article>
+      </section>
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <div class="workspace">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <span class="eyebrow">DATA PENGGUNA</span>
+            <h2 id="form-title">Tambah user</h2>
+            <p id="form-description">Lengkapi informasi pengguna baru.</p>
+          </div>
+          <form id="user-form">
+            <label for="id">ID user <span>*</span></label
+            ><input
+              id="id"
+              name="id"
+              type="number"
+              min="1"
+              max="2147483647"
+              step="1"
+              placeholder="Contoh: 1"
+              required
+            /><small class="hint"
+              >ID unik, diisi manual sesuai tabel users.</small
+            >
+            <label for="nama">Nama lengkap <span>*</span></label
+            ><input
+              id="nama"
+              name="nama"
+              placeholder="Nama pengguna"
+              required
+            />
+            <label for="email">Alamat email <span>*</span></label
+            ><input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="nama@email.com"
+              required
+            />
+            <div class="form-row">
+              <div>
+                <label for="umur">Umur</label
+                ><input
+                  id="umur"
+                  name="umur"
+                  type="number"
+                  min="0"
+                  max="2147483647"
+                  step="1"
+                  placeholder="Opsional"
+                />
+              </div>
+              <div>
+                <label for="saldo">Saldo (Rp)</label
+                ><input
+                  id="saldo"
+                  name="saldo"
+                  type="number"
+                  min="0"
+                  max="3.4028234663852886e38"
+                  step="any"
+                  value="0"
+                  required
+                />
+              </div>
+            </div>
+            <button id="save" class="primary" type="submit">
+              + Tambah user</button
+            ><button id="cancel" class="secondary" type="button" hidden>
+              Batal edit
+            </button>
+          </form>
+        </section>
+        <section class="panel list-panel">
+          <div class="list-heading">
+            <div>
+              <h2>Daftar user <span id="count" class="count">0</span></h2>
+              <p>Kelola seluruh pengguna yang terdaftar.</p>
+            </div>
+            <button id="refresh" class="secondary" type="button">
+              ↻ Muat ulang
+            </button>
+          </div>
+          <div class="search-wrap">
+            <input
+              id="search"
+              type="search"
+              placeholder="Cari nama, email, atau ID…"
+              aria-label="Cari user"
+            /><span id="results"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Pengguna</th>
+                  <th>Umur</th>
+                  <th>Saldo</th>
+                  <th class="actions">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="users"></tbody>
+            </table>
+          </div>
+          <div id="empty" class="empty">
+            <span>◎</span>
+            <h3>Memuat data…</h3>
+            <p>Menyiapkan daftar pengguna.</p>
+          </div>
+        </section>
+      </div>
+      <footer>USER MANAGEMENT <span>TypeScript · PostgreSQL</span></footer>
+    </main>
+    <dialog id="delete-dialog">
+      <h2>Hapus user?</h2>
+      <p id="delete-description"></p>
+      <div class="dialog-actions">
+        <button id="delete-cancel" class="secondary">Batal</button
+        ><button id="delete-confirm" class="danger">Hapus user</button>
+      </div>
+    </dialog>
+  </body>
+</html>

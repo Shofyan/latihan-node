@@ -1,0 +1,30 @@
+{
+  "name": "latihan-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CRUD users TypeScript dan PostgreSQL lokal",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:client && tsx watch src/server.ts",
+    "build:client": "esbuild src/client/app.ts --bundle --sourcemap --outfile=public/app.js",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run build:client && tsc -p tsconfig.server.json",
+    "start": "node dist/server.js",
+    "db:init": "tsx src/init-db.ts",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.15.6",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
